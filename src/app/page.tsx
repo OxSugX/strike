@@ -113,8 +113,15 @@ export default function Home() {
                 <span className="inline-block h-7 w-24 animate-pulse rounded-md bg-surface-2" />
               )}
             </div>
+            {/* Confidence only exists on the Pyth feed; the CoinGecko
+                fallback carries conf: 0 (no confidence data) — hiding the
+                line instead of showing a fake ±$0.00. */}
             <div className="mt-0.5 text-xs text-muted">
-              {prices ? `±$${prices[asset].conf.toFixed(2)} conf` : "loading…"}
+              {!prices
+                ? "loading…"
+                : prices[asset].conf > 0
+                  ? `±$${prices[asset].conf.toFixed(2)} conf`
+                  : null}
             </div>
           </div>
         ))}
@@ -190,7 +197,7 @@ export default function Home() {
           {markets.map((m) => (
             <article
               key={m.pda}
-              className="rounded-2xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-brand/60"
+              className="min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-brand/60"
             >
               <div className="flex items-start justify-between gap-2">
                 <Link href={`/market/${m.pda}`} className="font-semibold leading-snug hover:text-brand">
@@ -221,14 +228,14 @@ export default function Home() {
                 <button
                   disabled={busy !== null || !wallet.publicKey}
                   onClick={() => buy(m, "yes")}
-                  className="min-h-[44px] rounded-xl bg-yes px-3 py-2.5 text-sm font-bold text-yes-ink transition-opacity disabled:opacity-40"
+                  className="min-h-[44px] whitespace-nowrap rounded-xl bg-yes px-3 py-2.5 text-[13px] font-bold text-yes-ink transition-opacity disabled:opacity-40 sm:text-sm"
                 >
                   {busy === `${m.pda}-yes` ? "Buying…" : `Buy YES · ${BUY_USDC} mUSDC`}
                 </button>
                 <button
                   disabled={busy !== null || !wallet.publicKey}
                   onClick={() => buy(m, "no")}
-                  className="min-h-[44px] rounded-xl bg-no px-3 py-2.5 text-sm font-bold text-no-ink transition-opacity disabled:opacity-40"
+                  className="min-h-[44px] whitespace-nowrap rounded-xl bg-no px-3 py-2.5 text-[13px] font-bold text-no-ink transition-opacity disabled:opacity-40 sm:text-sm"
                 >
                   {busy === `${m.pda}-no` ? "Buying…" : `Buy NO · ${BUY_USDC} mUSDC`}
                 </button>
@@ -238,7 +245,7 @@ export default function Home() {
                   Connect a devnet wallet to trade.
                 </p>
               )}
-              <p className="mt-2 truncate font-mono text-[11px] text-faint">
+              <p className="mt-2 truncate font-mono text-[11px] text-faint" title={m.pda}>
                 <Link href={`/market/${m.pda}`} className="hover:underline">{m.pda}</Link>
               </p>
             </article>

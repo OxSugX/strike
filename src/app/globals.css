@@ -138,6 +138,12 @@
     font-size: 13px;
   }
 }
+@media (max-width: 380px) {
+  .wallet-adapter-button.wallet-adapter-button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
 .wallet-adapter-button.wallet-adapter-button:not([disabled]):hover {
   background: linear-gradient(135deg, #6366f1, #9945ff);
   filter: brightness(1.1);
