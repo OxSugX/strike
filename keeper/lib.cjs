@@ -61,25 +61,53 @@ function readOnlyClient() {
   return PmAmmClient.fromProvider(provider, PROGRAM_ID, MUSDC_MINT);
 }
 
-/** Latest SOL + BTC prices from Pyth Hermes. Returns { SOL: {price, publishTime}, BTC: {...} }. */
-async function fetchStrikePrices() {
-  const ids = [PYTH_FEEDS.SOL.id, PYTH_FEEDS.BTC.id];
-  const url = `${HERMES_URL}/v2/updates/price/latest?${ids.map((id) => `ids[]=${id}`).join("&")}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Hermes ${res.status}`);
+const COINGECKO_URL =
+  "https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin&vs_currencies=usd";
+
+/** CoinGecko fallback (free, no key). Returns { SOL: {price, publishTime}, BTC: {...} }. */
+async function fetchCoinGeckoPrices() {
+  const res = await fetch(COINGECKO_URL);
+  if (!res.ok) throw new Error(`CoinGecko ${res.status}`);
   const data = await res.json();
-  const out = {};
-  for (const parsed of data?.parsed ?? []) {
-    const p = parsed.price;
-    const key = parsed.id === PYTH_FEEDS.SOL.id ? "SOL" : "BTC";
-    out[key] = {
-      price: Number(p.price) * 10 ** p.expo,
-      conf: Number(p.conf) * 10 ** p.expo,
-      publishTime: p.publish_time,
-    };
+  const sol = data?.solana?.usd;
+  const btc = data?.bitcoin?.usd;
+  if (typeof sol !== "number" || typeof btc !== "number")
+    throw new Error("CoinGecko missing SOL/BTC price");
+  const now = Math.floor(Date.now() / 1000);
+  return {
+    SOL: { price: sol, conf: 0, publishTime: now },
+    BTC: { price: btc, conf: 0, publishTime: now },
+  };
+}
+
+/**
+ * Latest SOL + BTC prices. Primary Pyth Hermes; fallback CoinGecko.
+ * Hermes price endpoints started returning 401 on 29 Nov 2026, so the
+ * fallback is what the keeper actually uses until on-chain Pyth reads land.
+ */
+async function fetchStrikePrices() {
+  try {
+    const ids = [PYTH_FEEDS.SOL.id, PYTH_FEEDS.BTC.id];
+    const url = `${HERMES_URL}/v2/updates/price/latest?${ids.map((id) => `ids[]=${id}`).join("&")}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Hermes ${res.status}`);
+    const data = await res.json();
+    const out = {};
+    for (const parsed of data?.parsed ?? []) {
+      const p = parsed.price;
+      const key = parsed.id === PYTH_FEEDS.SOL.id ? "SOL" : "BTC";
+      out[key] = {
+        price: Number(p.price) * 10 ** p.expo,
+        conf: Number(p.conf) * 10 ** p.expo,
+        publishTime: p.publish_time,
+      };
+    }
+    if (!out.SOL || !out.BTC) throw new Error("Missing SOL or BTC price from Hermes");
+    return out;
+  } catch (e) {
+    console.warn("Hermes failed, using CoinGecko fallback:", e.message);
+    return fetchCoinGeckoPrices();
   }
-  if (!out.SOL || !out.BTC) throw new Error("Missing SOL or BTC price from Hermes");
-  return out;
 }
 
 /** Round a price to a clean strike level. */

@@ -10,6 +10,8 @@ Perps without liquidation. Every few hours STRIKE auto-creates short-horizon bin
 - [x] pm-AMM SDK (`@pm-amm/sdk` 0.2.0) wired on **devnet**; first market created + first swap on-chain
 - [x] Keeper skeleton (`keeper/create-markets.cjs`): Pyth strikes ±1/±2/±5%, 6h markets
 - [x] Pyth feed IDs verified against Hermes (SOL/USD, BTC/USD)
+- [x] Keeper dry-run works (CoinGecko fallback; 107 live devnet markets read)
+- [ ] First devnet market + swap — BLOCKED: pm-AMM faucet timed out (HeadersTimeoutError), retry needs approval; see report
 - [ ] Day 2: full trade UI (portfolio, chart), Pyth resolution path, claim flow
 - [ ] Day 3: stats/indexer + public `/stats` page, tester cohort (20+ wallets)
 - [ ] Day 4: hardening, mainnet-pilot decision (tiny caps, only with explicit approval)
@@ -69,6 +71,7 @@ The builder keypair lives in `keeper/.devnet-wallet.json` (gitignored, mode 600)
 - **pm-AMM is unaudited** (no third-party audit), with **centralised resolution** (the market authority picks the winner; no oracle/timelock/dispute yet) and a **single-key upgrade authority** (no multisig). STRIKE mitigates the resolution risk with Pyth-verifiable rules (price must be within 60 s of expiry and from the expected feed ID, or the market stays unresolved and is flagged) — but the trust assumption is real and stated here, not hidden.
 - **Devnet first.** The judged demo runs on devnet + mock USDC. A mainnet pilot (tiny caps, e.g. $5–$25 markets) is a Day 4 decision only, and only with explicit approval — devnet traction + honest disclosure beats a reckless mainnet launch.
 - **Pyth staleness:** if the Hermes price at expiry is stale or missing, the market stays unresolved rather than resolving on a bad price.
+- **Pyth Hermes price endpoints gated (29 Nov 2026).** Hermes's price-data endpoints (`/v2/updates/price/latest`, `/api/latest_price_feeds`) return HTTP 401 "unauthorized" from both this VM and the browser fetcher, while the metadata endpoint (`/v2/price_feeds`) still works. Feed IDs were re-verified against Hermes metadata on 29 Nov. STRIKE falls back to the CoinGecko free API for reference prices (keeper + frontend) until on-chain Pyth reads land (Day 3+). Resolution must still use Pyth on-chain prices, not CoinGecko.
 - **Deadline:** 5 Dec 2026 21:00 UTC (6 Dec 04:00 WIB) — corroborated by secondary sources; re-checked against the official page on 1 Dec.
 
 ## Links
