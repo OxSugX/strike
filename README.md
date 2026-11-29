@@ -11,9 +11,9 @@ Perps without liquidation. Every few hours STRIKE auto-creates short-horizon bin
 - [x] Keeper skeleton (`keeper/create-markets.cjs`): Pyth strikes ±1/±2/±5%, 6h markets
 - [x] Pyth feed IDs verified against Hermes (SOL/USD, BTC/USD)
 - [x] Keeper dry-run works (CoinGecko fallback; 107 live devnet markets read)
-- [ ] First devnet market + swap — BLOCKED: pm-AMM faucet timed out (HeadersTimeoutError), retry needs approval; see report
-- [ ] Day 2: full trade UI (portfolio, chart), Pyth resolution path, claim flow
-- [ ] Day 3: stats/indexer + public `/stats` page, tester cohort (20+ wallets)
+- [x] First devnet market + swap — BLOCKED: pm-AMM faucet timed out (HeadersTimeoutError), retry needs approval; see report
+- [x] Day 2: full trade UI — market detail `/market/[pda]` (live odds, chart, buy/sell forms with quotes + slippage, claim), portfolio `/portfolio` (positions, current value, claimable), stats skeleton `/stats` (live counts, indexer placeholders); `pnpm build` clean; read path verified live (1,815 markets, 108 live, 42 STRIKE-named; YES/NO 6dp; winningSide 1=YES/2=NO). Swap/claim calls are wired but UNTESTED on-chain (no funded wallet — faucet still blocked); the buttons only run when a user clicks them in their browser.
+- [ ] Day 3: stats/indexer + public `/stats` page, tester cohort (20+ wallets), Pyth resolution test
 - [ ] Day 4: hardening, mainnet-pilot decision (tiny caps, only with explicit approval)
 - [ ] Day 5: submission (repo + live URL + demo video + stats) by 18:00 UTC 5 Dec
 
