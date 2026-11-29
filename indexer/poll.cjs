@@ -5,6 +5,15 @@
 //
 //   node indexer/poll.cjs            # incremental: new signatures only
 //   node indexer/poll.cjs --backfill # full history for every STRIKE market
+//   node indexer/poll.cjs --reparse  # re-fetch + re-parse ALL signatures
+//                                    # for every STRIKE market (ignores the
+//                                    # seen-signatures cursor; events are
+//                                    # deduped). Use after a parser fix —
+//                                    # a plain --backfill skips signatures
+//                                    # already marked seen, so it can NOT
+//                                    # recover transactions a buggy parser
+//                                    # dropped (29 Nov 2026: the first swap
+//                                    # was fetched but produced zero events).
 //
 // Env:
 //   SOLANA_RPC_URL        RPC endpoint (default: public devnet;
@@ -53,10 +62,17 @@ const FETCH_DELAY_MS = 150;
 
 async function main() {
   const backfill = process.argv.includes("--backfill");
+  const reparse = process.argv.includes("--reparse");
+  // Full scan (page through every signature) for --backfill and --reparse.
+  // --reparse additionally IGNORES the seen-signatures cursor, so
+  // transactions a previous (buggy) parser run fetched-but-dropped get
+  // parsed again. Events are deduped by (signature, ixIndex, type).
+  const fullScan = backfill || reparse;
   const rpcUrl = getRpcUrl();
   const conn = createConnection();
   const startedAt = new Date().toISOString();
-  console.log(`[indexer] ${backfill ? "backfill" : "incremental poll"} — rpc ${rpcUrl}`);
+  const mode = backfill ? "backfill" : reparse ? "reparse" : "incremental poll";
+  console.log(`[indexer] ${mode} — rpc ${rpcUrl}`);
 
   // 1. All markets + STRIKE detection.
   const client = PmAmmClient.readOnly(conn, PROGRAM_ID, MUSDC_MINT);
@@ -122,16 +138,20 @@ async function main() {
         fetchedSigs++;
         if (seenSigs.has(s.signature)) {
           // Incremental run: history is already indexed past this point.
-          if (!backfill) stop = true;
-          continue;
+          // --backfill / --reparse keep paging through everything.
+          if (!fullScan) stop = true;
+          if (!reparse) continue;
+          // --reparse: fall through and parse this signature again.
         }
-        if (backfill && fetchedSigs > BACKFILL_SIG_CAP) {
+        if (fullScan && fetchedSigs > BACKFILL_SIG_CAP) {
           console.warn(`[indexer] ${m.pda.slice(0, 8)}: backfill cap ${BACKFILL_SIG_CAP} reached, stopping`);
           stop = true;
           break;
         }
-        seenSigs.add(s.signature);
-        cursor.seenSignatures.push(s.signature);
+        if (!seenSigs.has(s.signature)) {
+          seenSigs.add(s.signature);
+          cursor.seenSignatures.push(s.signature);
+        }
         await sleep(FETCH_DELAY_MS);
         const tx = await withBackoff(
           () => conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" }),
@@ -147,6 +167,7 @@ async function main() {
           marketPda: m.pda,
           musdcMint: MUSDC_MINT_STR,
           programId: PROGRAM_ID_STR,
+          marketAuthority: m.authority,
         });
         if (skipped) skippedTx++;
         for (const e of events) {
@@ -161,7 +182,7 @@ async function main() {
       }
       if (sigs.length < PAGE_LIMIT) break;
       before = sigs[sigs.length - 1].signature;
-      if (backfill && fetchedSigs >= BACKFILL_SIG_CAP) break;
+      if (fullScan && fetchedSigs >= BACKFILL_SIG_CAP) break;
     }
     cursor.indexedTxCount = (cursor.indexedTxCount || 0) + fetchedSigs;
     cursor.seenSignatures = cursor.seenSignatures.slice(-SEEN_SIG_CAP);
@@ -205,7 +226,7 @@ async function main() {
   saveState(state);
 
   console.log(JSON.stringify({
-    mode: backfill ? "backfill" : "incremental",
+    mode: backfill ? "backfill" : reparse ? "reparse" : "incremental",
     startedAt,
     finishedAt: new Date().toISOString(),
     globalCounts,

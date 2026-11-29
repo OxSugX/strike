@@ -1,30 +1,37 @@
 {
   "indexed": true,
-  "indexedAt": "2026-11-29T14:30:37.110Z",
+  "indexedAt": "2026-11-29T15:17:43.281Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "network": "devnet",
   "global": {
-    "totalMarkets": 1819,
-    "liveMarkets": 112,
-    "resolvedMarkets": 1466,
+    "totalMarkets": 1821,
+    "liveMarkets": 110,
+    "resolvedMarkets": 1470,
     "expiredUnresolved": 241
   },
   "strike": {
     "markets": 1,
     "liveMarkets": 1,
     "resolvedMarkets": 0,
-    "users": 0,
-    "trades": 0,
-    "volumeMicro": 0,
-    "volumeUsdc": 0,
-    "feesMicro": 0,
-    "feesUsdc": 0,
+    "users": 1,
+    "trades": 1,
+    "volumeMicro": 5000000,
+    "volumeUsdc": 5,
+    "feesMicro": 100000,
+    "feesUsdc": 0.1,
     "claims": 0,
     "claimedUsdc": 0,
-    "liquidityDeposits": 0,
-    "liquidityUsdc": 0
+    "liquidityDeposits": 1,
+    "liquidityUsdc": 50
   },
-  "leaderboard": [],
+  "leaderboard": [
+    {
+      "wallet": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+      "trades": 1,
+      "volumeUsdc": 5,
+      "feesUsdc": 0.1
+    }
+  ],
   "markets": [
     {
       "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
@@ -34,10 +41,10 @@
       "endTs": 1795984085,
       "resolved": false,
       "winningSide": 0,
-      "trades": 0,
-      "users": 0,
-      "volumeUsdc": 0,
-      "feesUsdc": 0
+      "trades": 1,
+      "users": 1,
+      "volumeUsdc": 5,
+      "feesUsdc": 0.1
     }
   ],
   "note": "Counts cover STRIKE markets only (authority = STRIKE builder wallet, or name matches the keeper pattern). The devnet pm-AMM program is shared — other markets are not STRIKE's."
