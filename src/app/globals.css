@@ -151,3 +151,94 @@
 .wallet-adapter-button.wallet-adapter-button .wallet-adapter-button-start-icon {
   margin-right: 8px;
 }
+
+/* Wallet-adapter modal — restyle to the STRIKE theme (single surface).
+   The library's own CSS gives the modal a dark wrapper and, combined with
+   the gradient pill rule above, turns the wallet list into one continuous
+   purple block. These overrides (doubled classes beat the library's
+   unlayered rules regardless of import order) make every row a card on the
+   same surface as the modal, in dark AND light mode. */
+.wallet-adapter-modal-wrapper.wallet-adapter-modal-wrapper {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.wallet-adapter-modal-title.wallet-adapter-modal-title {
+  padding: 36px 48px 20px 48px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (max-width: 380px) {
+  .wallet-adapter-modal-title.wallet-adapter-modal-title {
+    font-size: 18px;
+    padding: 32px 44px 16px 44px;
+  }
+}
+.wallet-adapter-modal-list.wallet-adapter-modal-list {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 24px 24px 24px;
+}
+/* One wallet row = one card. Triple class beats the gradient pill rule
+   (0,2,0) and the library's list-button rule (0,2,0). */
+.wallet-adapter-modal-list .wallet-adapter-button.wallet-adapter-button {
+  background: var(--surface-2);
+  background-image: none;
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  justify-content: flex-start;
+  text-align: left;
+}
+.wallet-adapter-modal-list .wallet-adapter-button.wallet-adapter-button:not([disabled]):hover {
+  background: var(--brand-soft);
+  background-image: none;
+  border-color: var(--brand);
+  filter: none;
+}
+.wallet-adapter-modal-list .wallet-adapter-button.wallet-adapter-button .wallet-adapter-button-start-icon {
+  margin-right: 12px;
+}
+/* "Detected" label at the row's right end (library default). */
+.wallet-adapter-modal-list .wallet-adapter-button span {
+  color: var(--muted);
+}
+/* "More options" expander follows the theme instead of white-on-dark. */
+.wallet-adapter-modal-list-more.wallet-adapter-modal-list-more {
+  color: var(--muted);
+}
+.wallet-adapter-modal-list-more.wallet-adapter-modal-list-more svg {
+  fill: var(--muted);
+}
+/* Close (X) button: theme surface + muted icon, indigo focus. */
+.wallet-adapter-modal-button-close.wallet-adapter-modal-button-close {
+  top: 16px;
+  right: 16px;
+  padding: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.wallet-adapter-modal-button-close.wallet-adapter-modal-button-close svg {
+  fill: var(--muted);
+}
+.wallet-adapter-modal-button-close.wallet-adapter-modal-button-close:hover svg {
+  fill: var(--foreground);
+}
+/* Connecting-state button (shown while a wallet connects): brand, not the
+   library's fixed purple. */
+.wallet-adapter-modal-middle-button.wallet-adapter-modal-middle-button {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: 12px;
+}
