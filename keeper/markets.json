@@ -1,0 +1,17 @@
+{
+  "markets": [
+    {
+      "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
+      "marketId": 278182470511502,
+      "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
+      "asset": "BTC",
+      "strike": 60800,
+      "expiryTs": 1795984085,
+      "pythFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7a66b72dc658afedf0f4a415b43",
+      "status": "open",
+      "createdAt": "2026-11-29T14:30:31.599Z",
+      "createTx": "2LhoQxtJLz6fSYi9KPxhGZXawvro89Zg4mJZhyHnqFunBMWqBBA1umHg25QJ8SvRugXDpuDHauvWi2D3zff8cVib",
+      "firstSwapTx": "4RT6Vg92svGLxZDy5RHdGFybvczdQ9efFnddUHHmC7z8WANX7Y4NhcAhzBmWmFDbETEUKzQKx55xREcwMZeE8eyc"
+    }
+  ]
+}

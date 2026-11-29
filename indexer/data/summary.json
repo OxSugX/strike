@@ -1,17 +1,17 @@
 {
   "indexed": true,
-  "indexedAt": "2026-11-29T13:53:24.772Z",
+  "indexedAt": "2026-11-29T14:30:37.110Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "network": "devnet",
   "global": {
-    "totalMarkets": 1816,
-    "liveMarkets": 110,
-    "resolvedMarkets": 1465,
+    "totalMarkets": 1819,
+    "liveMarkets": 112,
+    "resolvedMarkets": 1466,
     "expiredUnresolved": 241
   },
   "strike": {
-    "markets": 0,
-    "liveMarkets": 0,
+    "markets": 1,
+    "liveMarkets": 1,
     "resolvedMarkets": 0,
     "users": 0,
     "trades": 0,
@@ -25,6 +25,20 @@
     "liquidityUsdc": 0
   },
   "leaderboard": [],
-  "markets": [],
-  "note": "No STRIKE market exists on-chain yet (keeper has not created one — the pm-AMM faucet is blocked). These numbers fill in once STRIKE markets exist and people trade them."
+  "markets": [
+    {
+      "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
+      "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
+      "asset": "BTC",
+      "strike": 60800,
+      "endTs": 1795984085,
+      "resolved": false,
+      "winningSide": 0,
+      "trades": 0,
+      "users": 0,
+      "volumeUsdc": 0,
+      "feesUsdc": 0
+    }
+  ],
+  "note": "Counts cover STRIKE markets only (authority = STRIKE builder wallet, or name matches the keeper pattern). The devnet pm-AMM program is shared — other markets are not STRIKE's."
 }
