@@ -18,6 +18,7 @@ async function main() {
   if (fs.existsSync(lib.WALLET_PATH)) {
     console.log(`Builder wallet already exists: ${lib.WALLET_PATH}`);
   } else {
+    // web3.js v1: Keypair.generate() is synchronous.
     const kp = Keypair.generate();
     fs.writeFileSync(
       lib.WALLET_PATH,

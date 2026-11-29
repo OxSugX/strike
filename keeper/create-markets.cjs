@@ -24,7 +24,7 @@ async function main() {
   );
 
   // Live markets on-chain (unresolved, not expired).
-  const all = await client.accounts.fetchAllMarkets(443);
+  const all = await client.fetchAllMarkets(443);
   const now = Math.floor(Date.now() / 1000);
   const live = all.filter(
     (m) => !m.account.resolved && Number(m.account.endTs.toString()) > now,

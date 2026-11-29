@@ -2,7 +2,12 @@
 // Browser: build the AnchorProvider from the wallet adapter.
 // Node/keeper: build it from a Keypair (see keeper/lib.cjs, which uses require()).
 import { AnchorProvider } from "@anchor-lang/core";
-import { Connection, PublicKey } from "@solana/web3.js";
+import {
+  Connection,
+  PublicKey,
+  Transaction,
+  VersionedTransaction,
+} from "@solana/web3.js";
 import { PmAmmClient } from "@pm-amm/sdk";
 import { DEVNET_RPC, MUSDC_MINT, PM_AMM_PROGRAM_ID } from "./constants";
 
@@ -11,16 +16,22 @@ export function devnetConnection(): Connection {
 }
 
 /**
- * Build a PmAmmClient from a wallet-adapter Anchor wallet.
+ * Build a PmAmmClient from a wallet-adapter wallet.
  * `wallet` is the object the adapter gives you (publicKey + signTransaction +
- * signAllTransactions). Returns null when no wallet is connected.
+ * signAllTransactions). Returns null when no wallet is connected or the wallet
+ * cannot sign (signTransaction is undefined until a wallet is connected).
  */
 export function clientFromWallet(wallet: {
   publicKey: PublicKey | null;
-  signTransaction: <T>(tx: T) => Promise<T>;
-  signAllTransactions: <T>(txs: T[]) => Promise<T[]>;
+  signTransaction?: <T extends Transaction | VersionedTransaction>(
+    tx: T,
+  ) => Promise<T>;
+  signAllTransactions?: <T extends Transaction | VersionedTransaction>(
+    txs: T[],
+  ) => Promise<T[]>;
 }): PmAmmClient | null {
-  if (!wallet.publicKey) return null;
+  if (!wallet.publicKey || !wallet.signTransaction || !wallet.signAllTransactions)
+    return null;
   const connection = devnetConnection();
   const provider = new AnchorProvider(connection, wallet as never, {
     commitment: "confirmed",
@@ -30,14 +41,11 @@ export function clientFromWallet(wallet: {
 
 /** Read-only client (no wallet) for fetching markets. */
 export function readOnlyClient(): PmAmmClient {
-  const connection = devnetConnection();
-  // A dummy provider is not needed for reads: use a no-op wallet.
-  const provider = new AnchorProvider(
-    connection,
-    { publicKey: PublicKey.default } as never,
-    { commitment: "confirmed" },
+  return PmAmmClient.readOnly(
+    devnetConnection(),
+    PM_AMM_PROGRAM_ID,
+    MUSDC_MINT,
   );
-  return PmAmmClient.fromProvider(provider, PM_AMM_PROGRAM_ID, MUSDC_MINT);
 }
 
 /** Solscan link for a devnet tx signature. */

@@ -36,6 +36,7 @@ function connection() {
 }
 
 /** Load the builder keypair (throws if scripts/devnet-setup.cjs hasn't run). */
+/* web3.js v1: Keypair.fromSecretKey() is synchronous. */
 function loadBuilderKeypair() {
   const raw = JSON.parse(fs.readFileSync(WALLET_PATH, "utf8"));
   return Keypair.fromSecretKey(Uint8Array.from(raw.secretKey));

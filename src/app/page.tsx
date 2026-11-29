@@ -63,7 +63,7 @@ export default function Home() {
   const refreshMarkets = useCallback(async () => {
     try {
       const client = readOnlyClient();
-      const all = await client.accounts.fetchAllMarkets(443);
+      const all = await client.fetchAllMarkets(443);
       const now = Math.floor(Date.now() / 1000);
       const listed = all
         .filter((m) => !m.account.resolved && Number(m.account.endTs.toString()) > now)
