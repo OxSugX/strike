@@ -6,7 +6,7 @@ import { MarketDetail } from "@/components/MarketDetail";
 
 export default function MarketPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-500">Loading market from devnet…</p>}>
+    <Suspense fallback={<p className="text-sm text-muted">Loading market from devnet…</p>}>
       <MarketDetail />
     </Suspense>
   );

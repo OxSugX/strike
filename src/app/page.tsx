@@ -101,17 +101,19 @@ export default function Home() {
         {(["SOL", "BTC"] as const).map((asset) => (
           <div
             key={asset}
-            className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+            className="rounded-2xl border border-line bg-surface p-4 shadow-sm"
           >
-            <div className="text-xs uppercase tracking-wide text-zinc-500">
+            <div className="text-xs font-semibold uppercase tracking-wider text-muted">
               {asset}/USD · Pyth
             </div>
-            <div className="text-2xl font-semibold tabular-nums">
-              {prices
-                ? `$${prices[asset].price.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
-                : "…"}
+            <div className="mt-1 text-2xl font-bold tabular-nums">
+              {prices ? (
+                `$${prices[asset].price.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
+              ) : (
+                <span className="inline-block h-7 w-24 animate-pulse rounded-md bg-surface-2" />
+              )}
             </div>
-            <div className="text-xs text-zinc-500">
+            <div className="mt-0.5 text-xs text-muted">
               {prices ? `±$${prices[asset].conf.toFixed(2)} conf` : "loading…"}
             </div>
           </div>
@@ -119,13 +121,13 @@ export default function Home() {
       </section>
 
       {notice && (
-        <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <div className="mb-4 rounded-xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
           {notice}
           {lastTx && (
             <span>
               {" "}
               <a
-                className="underline"
+                className="font-semibold underline"
                 href={solscanTxUrl(lastTx)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -139,11 +141,16 @@ export default function Home() {
 
       <section>
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold">
-            Live markets {total > 0 && <span className="text-sm font-normal text-zinc-500">({markets.length} of {total} on devnet)</span>}
+          <h2 className="text-lg font-bold">
+            Live markets{" "}
+            {total > 0 && (
+              <span className="text-sm font-normal text-muted">
+                ({markets.length} of {total} on devnet)
+              </span>
+            )}
           </h2>
           <button
-            className="text-sm text-zinc-500 underline"
+            className="min-h-[44px] rounded-full px-3 text-sm font-semibold text-brand"
             onClick={() => {
               setLoading(true);
               refreshMarkets();
@@ -154,10 +161,25 @@ export default function Home() {
         </div>
 
         {loading && markets.length === 0 && (
-          <p className="text-sm text-zinc-500">Loading markets from devnet…</p>
+          <div className="grid gap-3 md:grid-cols-2" aria-label="Loading markets">
+            {[0, 1].map((i) => (
+              <div
+                key={i}
+                className="animate-pulse rounded-2xl border border-line bg-surface p-4"
+              >
+                <div className="h-4 w-3/4 rounded bg-surface-2" />
+                <div className="mt-3 h-3 w-1/3 rounded bg-surface-2" />
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <div className="h-14 rounded-xl bg-surface-2" />
+                  <div className="h-14 rounded-xl bg-surface-2" />
+                </div>
+                <div className="mt-3 h-11 rounded-xl bg-surface-2" />
+              </div>
+            ))}
+          </div>
         )}
         {!loading && markets.length === 0 && (
-          <div className="rounded-xl border border-dashed border-zinc-300 p-6 text-sm text-zinc-500 dark:border-zinc-700">
+          <div className="rounded-2xl border border-dashed border-line bg-surface p-6 text-sm text-muted">
             No live markets right now. The keeper creates SOL/BTC markets every
             6 hours (strikes ±1% / ±2% / ±5%, 6h and 24h expiries). Check back soon
             — or run the keeper manually (see README).
@@ -168,29 +190,29 @@ export default function Home() {
           {markets.map((m) => (
             <article
               key={m.pda}
-              className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+              className="rounded-2xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-brand/60"
             >
               <div className="flex items-start justify-between gap-2">
-                <Link href={`/market/${m.pda}`} className="font-semibold leading-snug hover:underline">
+                <Link href={`/market/${m.pda}`} className="font-semibold leading-snug hover:text-brand">
                   {m.name}
                 </Link>
                 {m.isStrike && (
-                  <span className="shrink-0 rounded-full bg-zinc-900 px-2 py-0.5 text-[11px] font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+                  <span className="shrink-0 rounded-full bg-gradient-to-r from-[#6366f1] to-[#9945ff] px-2.5 py-1 text-[11px] font-bold text-white">
                     STRIKE
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-zinc-500">{countdown(m.endTs)}</p>
+              <p className="mt-1 text-xs text-muted">{countdown(m.endTs)}</p>
               <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-lg bg-emerald-50 p-2 dark:bg-emerald-950">
-                  <div className="text-xs text-emerald-700 dark:text-emerald-300">YES</div>
-                  <div className="text-lg font-bold text-emerald-700 dark:text-emerald-300">
+                <div className="rounded-xl bg-yes-soft p-2.5">
+                  <div className="text-xs font-semibold text-yes">YES</div>
+                  <div className="text-lg font-bold tabular-nums text-yes">
                     {(m.yesPrice * 100).toFixed(0)}¢
                   </div>
                 </div>
-                <div className="rounded-lg bg-rose-50 p-2 dark:bg-rose-950">
-                  <div className="text-xs text-rose-700 dark:text-rose-300">NO</div>
-                  <div className="text-lg font-bold text-rose-700 dark:text-rose-300">
+                <div className="rounded-xl bg-no-soft p-2.5">
+                  <div className="text-xs font-semibold text-no">NO</div>
+                  <div className="text-lg font-bold tabular-nums text-no">
                     {(m.noPrice * 100).toFixed(0)}¢
                   </div>
                 </div>
@@ -199,24 +221,24 @@ export default function Home() {
                 <button
                   disabled={busy !== null || !wallet.publicKey}
                   onClick={() => buy(m, "yes")}
-                  className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
+                  className="min-h-[44px] rounded-xl bg-yes px-3 py-2.5 text-sm font-bold text-yes-ink transition-opacity disabled:opacity-40"
                 >
                   {busy === `${m.pda}-yes` ? "Buying…" : `Buy YES · ${BUY_USDC} mUSDC`}
                 </button>
                 <button
                   disabled={busy !== null || !wallet.publicKey}
                   onClick={() => buy(m, "no")}
-                  className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
+                  className="min-h-[44px] rounded-xl bg-no px-3 py-2.5 text-sm font-bold text-no-ink transition-opacity disabled:opacity-40"
                 >
                   {busy === `${m.pda}-no` ? "Buying…" : `Buy NO · ${BUY_USDC} mUSDC`}
                 </button>
               </div>
               {!wallet.publicKey && (
-                <p className="mt-2 text-center text-xs text-zinc-500">
+                <p className="mt-2 text-center text-xs text-muted">
                   Connect a devnet wallet to trade.
                 </p>
               )}
-              <p className="mt-2 truncate font-mono text-[11px] text-zinc-400">
+              <p className="mt-2 truncate font-mono text-[11px] text-faint">
                 <Link href={`/market/${m.pda}`} className="hover:underline">{m.pda}</Link>
               </p>
             </article>
@@ -224,7 +246,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mt-10 border-t border-zinc-200 pt-4 text-xs text-zinc-500 dark:border-zinc-800">
+      <footer className="mt-10 border-t border-line pt-4 text-xs leading-relaxed text-muted">
         <p>
           Devnet only — mock USDC, no real value. Markets resolve from Pyth
           (SOL/USD, BTC/USD). 2% swap fee split 50% creator / 50% protocol.

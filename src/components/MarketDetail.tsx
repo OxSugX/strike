@@ -5,6 +5,7 @@
 // user clicks the button in their browser. No transaction is ever submitted
 // by the app itself, and nothing here is tested on-chain without funds.
 import { useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
@@ -19,7 +20,18 @@ import {
   type MarketView,
 } from "@/lib/markets";
 import { fetchTokenBalances } from "@/lib/portfolio";
-import { PriceChart } from "@/components/PriceChart";
+
+// Chart is lazy-loaded: lightweight-charts only downloads when a detail
+// view renders, never on the home page.
+const PriceChart = dynamic(
+  () => import("@/components/PriceChart").then((m) => m.PriceChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[220px] animate-pulse rounded-xl bg-surface-2" aria-label="Loading chart" />
+    ),
+  },
+);
 
 type Side = "yes" | "no";
 
@@ -170,11 +182,23 @@ export function MarketDetail() {
   }, [market, wallet, claimable, refreshMarket, refreshBalances]);
 
   if (loading) {
-    return <p className="text-sm text-zinc-500">Loading market from devnet…</p>;
+    return (
+      <div aria-label="Loading market">
+        <div className="animate-pulse rounded-2xl border border-line bg-surface p-5">
+          <div className="h-5 w-24 rounded-full bg-surface-2" />
+          <div className="mt-3 h-6 w-3/4 rounded bg-surface-2" />
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="h-20 rounded-xl bg-surface-2" />
+            <div className="h-20 rounded-xl bg-surface-2" />
+          </div>
+        </div>
+        <div className="mt-4 h-[220px] animate-pulse rounded-2xl border border-line bg-surface" />
+      </div>
+    );
   }
   if (loadError || !market) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-300 p-6 text-sm text-zinc-500 dark:border-zinc-700">
+      <div className="rounded-2xl border border-dashed border-line bg-surface p-6 text-sm text-muted">
         {loadError ?? "Market not found."}
       </div>
     );
@@ -185,54 +209,54 @@ export function MarketDetail() {
   return (
     <div>
       {/* Question + status */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           {market.isStrike && (
-            <span className="rounded-full bg-zinc-900 px-2 py-0.5 text-[11px] font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+            <span className="rounded-full bg-gradient-to-r from-[#6366f1] to-[#9945ff] px-2.5 py-1 text-[11px] font-bold text-white">
               STRIKE
             </span>
           )}
           {market.resolved ? (
-            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+            <span className="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-bold text-brand">
               Resolved — {market.winningSide === 1 ? "YES" : market.winningSide === 2 ? "NO" : "?"} won
             </span>
           ) : expired ? (
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+            <span className="rounded-full bg-warn-soft px-2.5 py-1 text-[11px] font-bold text-warn">
               Expired — awaiting resolution
             </span>
           ) : (
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <span className="rounded-full bg-yes-soft px-2.5 py-1 text-[11px] font-bold text-yes">
               Live · {countdown(market.endTs)}
             </span>
           )}
         </div>
-        <h1 className="mt-2 text-xl font-bold leading-snug">{market.name}</h1>
-        <p className="mt-1 font-mono text-[11px] text-zinc-400">{market.pda}</p>
+        <h1 className="mt-3 text-xl font-bold leading-snug md:text-2xl">{market.name}</h1>
+        <p className="mt-1 break-all font-mono text-[11px] text-faint">{market.pda}</p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-          <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950">
-            <div className="text-xs text-emerald-700 dark:text-emerald-300">YES</div>
-            <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+          <div className="rounded-xl bg-yes-soft p-3">
+            <div className="text-xs font-semibold text-yes">YES</div>
+            <div className="text-2xl font-bold tabular-nums text-yes">
               {(market.yesPrice * 100).toFixed(0)}¢
             </div>
-            <div className="text-xs text-zinc-500">you hold {yesBal.toFixed(2)}</div>
+            <div className="text-xs text-muted">you hold {yesBal.toFixed(2)}</div>
           </div>
-          <div className="rounded-lg bg-rose-50 p-3 dark:bg-rose-950">
-            <div className="text-xs text-rose-700 dark:text-rose-300">NO</div>
-            <div className="text-2xl font-bold text-rose-700 dark:text-rose-300">
+          <div className="rounded-xl bg-no-soft p-3">
+            <div className="text-xs font-semibold text-no">NO</div>
+            <div className="text-2xl font-bold tabular-nums text-no">
               {(market.noPrice * 100).toFixed(0)}¢
             </div>
-            <div className="text-xs text-zinc-500">you hold {noBal.toFixed(2)}</div>
+            <div className="text-xs text-muted">you hold {noBal.toFixed(2)}</div>
           </div>
         </div>
       </div>
 
       {notice && (
-        <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <div className="mt-4 rounded-xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
           {notice}
           {lastTx && (
             <span>
               {" "}
-              <a className="underline" href={solscanTxUrl(lastTx)} target="_blank" rel="noopener noreferrer">
+              <a className="font-semibold underline" href={solscanTxUrl(lastTx)} target="_blank" rel="noopener noreferrer">
                 View on Solscan (devnet)
               </a>
             </span>
@@ -242,31 +266,31 @@ export function MarketDetail() {
 
       {/* Chart */}
       {market.asset && (
-        <section className="mt-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <section className="mt-4 rounded-2xl border border-line bg-surface p-4 shadow-sm">
           <PriceChart asset={market.asset} />
         </section>
       )}
 
       {/* Claim */}
       {market.resolved && (
-        <section className="mt-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="font-semibold">Claim winnings</h2>
+        <section className="mt-4 rounded-2xl border border-line bg-surface p-4 shadow-sm">
+          <h2 className="font-bold">Claim winnings</h2>
           {claimable > 0 ? (
             <>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p className="mt-1 text-sm text-muted">
                 You hold {claimable.toFixed(2)} winning tokens — each pays 1 mUSDC.
                 Claiming burns your YES + NO tokens for this market.
               </p>
               <button
                 disabled={busy !== null || !wallet.publicKey}
                 onClick={claim}
-                className="mt-3 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900"
+                className="mt-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#6366f1] to-[#9945ff] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40"
               >
                 {busy === "claim" ? "Claiming…" : `Claim ${claimable.toFixed(2)} mUSDC`}
               </button>
             </>
           ) : (
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-muted">
               No winning tokens in this wallet for this market.
             </p>
           )}
@@ -276,26 +300,26 @@ export function MarketDetail() {
       {/* Buy / Sell */}
       {!market.resolved && !expired && (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <h2 className="font-semibold">Buy</h2>
+          <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+            <h2 className="font-bold">Buy</h2>
             <div className="mt-3 flex gap-2">
               {(["yes", "no"] as const).map((s) => (
                 <button
                   key={s}
                   onClick={() => setBuySide(s)}
-                  className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${
+                  className={`min-h-[44px] flex-1 rounded-xl px-3 py-2.5 text-sm font-bold ${
                     buySide === s
                       ? s === "yes"
-                        ? "bg-emerald-600 text-white"
-                        : "bg-rose-600 text-white"
-                      : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        ? "bg-yes text-yes-ink"
+                        : "bg-no text-no-ink"
+                      : "bg-surface-2 text-muted"
                   }`}
                 >
                   {s.toUpperCase()} · {((s === "yes" ? market.yesPrice : market.noPrice) * 100).toFixed(0)}¢
                 </button>
               ))}
             </div>
-            <label className="mt-3 block text-xs text-zinc-500">
+            <label className="mt-3 block text-xs font-medium text-muted">
               Amount (mUSDC)
               <input
                 type="number"
@@ -303,15 +327,15 @@ export function MarketDetail() {
                 step="0.1"
                 value={buyAmount}
                 onChange={(e) => setBuyAmount(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm text-foreground"
               />
             </label>
-            <label className="mt-3 block text-xs text-zinc-500">
+            <label className="mt-3 block text-xs font-medium text-muted">
               Slippage tolerance
               <select
                 value={slippage}
                 onChange={(e) => setSlippage(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm text-foreground"
               >
                 <option value={0.5}>0.5%</option>
                 <option value={1}>1%</option>
@@ -321,17 +345,17 @@ export function MarketDetail() {
             {buyQuote && (
               <dl className="mt-3 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">You receive (approx.)</dt>
+                  <dt className="text-muted">You receive (approx.)</dt>
                   <dd className="font-semibold tabular-nums">
                     ~{fromMicro(buyQuote.tokensMicro).toFixed(2)} {buySide.toUpperCase()}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">Fee (2%)</dt>
+                  <dt className="text-muted">Fee (2%)</dt>
                   <dd className="tabular-nums">{fromMicro(buyQuote.feeMicro).toFixed(2)} mUSDC</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">Minimum received</dt>
+                  <dt className="text-muted">Minimum received</dt>
                   <dd className="tabular-nums">{fromMicro(buyQuote.minOutMicro).toFixed(2)} {buySide.toUpperCase()}</dd>
                 </div>
               </dl>
@@ -339,20 +363,20 @@ export function MarketDetail() {
             <button
               disabled={busy !== null || !wallet.publicKey || !buyQuote}
               onClick={buy}
-              className={`mt-3 w-full rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-40 ${
-                buySide === "yes" ? "bg-emerald-600" : "bg-rose-600"
+              className={`mt-3 min-h-[44px] w-full rounded-xl px-3 py-2.5 text-sm font-bold disabled:opacity-40 ${
+                buySide === "yes" ? "bg-yes text-yes-ink" : "bg-no text-no-ink"
               }`}
             >
               {busy === "buy" ? "Buying…" : `Buy ${buySide.toUpperCase()}`}
             </button>
             {!wallet.publicKey && (
-              <p className="mt-2 text-center text-xs text-zinc-500">Connect a devnet wallet to trade.</p>
+              <p className="mt-2 text-center text-xs text-muted">Connect a devnet wallet to trade.</p>
             )}
           </section>
 
-          <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <h2 className="font-semibold">Sell back</h2>
-            <p className="mt-1 text-xs text-zinc-500">
+          <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+            <h2 className="font-bold">Sell back</h2>
+            <p className="mt-1 text-xs text-muted">
               Sell YES/NO tokens back to mUSDC before expiry. You hold {yesBal.toFixed(2)} YES · {noBal.toFixed(2)} NO.
             </p>
             <div className="mt-3 flex gap-2">
@@ -360,19 +384,19 @@ export function MarketDetail() {
                 <button
                   key={s}
                   onClick={() => setSellSide(s)}
-                  className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${
+                  className={`min-h-[44px] flex-1 rounded-xl px-3 py-2.5 text-sm font-bold ${
                     sellSide === s
                       ? s === "yes"
-                        ? "bg-emerald-600 text-white"
-                        : "bg-rose-600 text-white"
-                      : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        ? "bg-yes text-yes-ink"
+                        : "bg-no text-no-ink"
+                      : "bg-surface-2 text-muted"
                   }`}
                 >
                   {s.toUpperCase()}
                 </button>
               ))}
             </div>
-            <label className="mt-3 block text-xs text-zinc-500">
+            <label className="mt-3 block text-xs font-medium text-muted">
               Tokens to sell
               <input
                 type="number"
@@ -381,21 +405,21 @@ export function MarketDetail() {
                 value={sellAmount}
                 onChange={(e) => setSellAmount(e.target.value)}
                 placeholder={`max ${(sellSide === "yes" ? yesBal : noBal).toFixed(2)}`}
-                className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm text-foreground"
               />
             </label>
             {sellQuote && (
               <dl className="mt-3 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">You receive (approx.)</dt>
+                  <dt className="text-muted">You receive (approx.)</dt>
                   <dd className="font-semibold tabular-nums">~{fromMicro(sellQuote.usdcMicro).toFixed(2)} mUSDC</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">Fee (2%)</dt>
+                  <dt className="text-muted">Fee (2%)</dt>
                   <dd className="tabular-nums">{fromMicro(sellQuote.feeMicro).toFixed(2)} mUSDC</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">Minimum received</dt>
+                  <dt className="text-muted">Minimum received</dt>
                   <dd className="tabular-nums">{fromMicro(sellQuote.minOutMicro).toFixed(2)} mUSDC</dd>
                 </div>
               </dl>
@@ -408,19 +432,19 @@ export function MarketDetail() {
                 Number(sellAmount) > (sellSide === "yes" ? yesBal : noBal)
               }
               onClick={sell}
-              className="mt-3 w-full rounded-lg bg-zinc-900 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900"
+              className="mt-3 min-h-[44px] w-full rounded-xl bg-brand px-3 py-2.5 text-sm font-bold text-brand-ink disabled:opacity-40"
             >
               {busy === "sell" ? "Selling…" : `Sell ${sellSide.toUpperCase()}`}
             </button>
             {sellQuote && Number(sellAmount) > (sellSide === "yes" ? yesBal : noBal) && (
-              <p className="mt-2 text-xs text-rose-600">Amount exceeds your {sellSide.toUpperCase()} balance.</p>
+              <p className="mt-2 text-xs font-medium text-no">Amount exceeds your {sellSide.toUpperCase()} balance.</p>
             )}
           </section>
         </div>
       )}
 
       {expired && !market.resolved && (
-        <p className="mt-4 rounded-xl border border-dashed border-zinc-300 p-4 text-sm text-zinc-500 dark:border-zinc-700">
+        <p className="mt-4 rounded-2xl border border-dashed border-line bg-surface p-4 text-sm text-muted">
           This market has expired and is waiting for the keeper to resolve it from the Pyth
           price at expiry. Resolution lands on Day 3 — your tokens stay claimable after it resolves.
         </p>

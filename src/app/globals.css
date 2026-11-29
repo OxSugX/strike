@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
+/* STRIKE — Solana dark/indigo theme, class-based dark/light mode.
+   Dark is the default. Tokens switch via `.light` on <html> (set by the
+   inline theme script in layout.tsx before first paint, persisted in
+   localStorage). No external fonts — system stack only. */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  /* Dark mode (default): deep indigo-tinted dark + Solana purple/green. */
+  --background: #0a0a13;
+  --surface: #12121f;
+  --surface-2: #1a1a2e;
+  --line: #262640;
+  --line-soft: #1e1e33;
+  --foreground: #f2f2f8;
+  --muted: #9b9bb5;
+  --faint: #6d6d86;
+  --brand: #7c6cff;
+  --brand-strong: #9945ff;
+  --brand-ink: #ffffff;
+  --brand-soft: rgba(124, 108, 255, 0.14);
+  --yes: #14f195;
+  --yes-ink: #052e1b;
+  --yes-soft: rgba(20, 241, 149, 0.1);
+  --no: #fb7185;
+  --no-ink: #ffffff;
+  --no-soft: rgba(251, 113, 133, 0.1);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+}
+
+:root.light {
+  color-scheme: light;
+  /* Light mode: clean soft-lavender white, same indigo primary. */
+  --background: #f7f7fd;
+  --surface: #ffffff;
+  --surface-2: #f0f0fa;
+  --line: #e4e4f0;
+  --line-soft: #ececf6;
+  --foreground: #17172b;
+  --muted: #5c5c78;
+  --faint: #8a8aa3;
+  --brand: #4f46e5;
+  --brand-strong: #7c3aed;
+  --brand-ink: #ffffff;
+  --brand-soft: rgba(79, 70, 229, 0.1);
+  --yes: #059669;
+  --yes-ink: #ffffff;
+  --yes-soft: rgba(5, 150, 105, 0.1);
+  --no: #e11d48;
+  --no-ink: #ffffff;
+  --no-soft: rgba(225, 29, 72, 0.08);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-yes: var(--yes);
+  --color-yes-ink: var(--yes-ink);
+  --color-yes-soft: var(--yes-soft);
+  --color-no: var(--no);
+  --color-no-ink: var(--no-ink);
+  --color-no-soft: var(--no-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  /* Wallet-adapter modal inherits the page theme instead of forcing white. */
+  .wallet-adapter-modal-wrapper {
+    background: var(--surface) !important;
+    color: var(--foreground) !important;
+  }
+  .wallet-adapter-modal-title {
+    color: var(--foreground) !important;
+  }
+  .wallet-adapter-modal-list li {
+    color: var(--foreground) !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Solana wallet button — restyle to the STRIKE brand (indigo gradient pill).
+   Doubled class beats the adapter's own unlayered rules. */
+.wallet-adapter-button.wallet-adapter-button {
+  background: linear-gradient(135deg, #6366f1, #9945ff);
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .wallet-adapter-button.wallet-adapter-button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+.wallet-adapter-button.wallet-adapter-button:not([disabled]):hover {
+  background: linear-gradient(135deg, #6366f1, #9945ff);
+  filter: brightness(1.1);
+}
+.wallet-adapter-button.wallet-adapter-button .wallet-adapter-button-start-icon {
+  margin-right: 8px;
 }
