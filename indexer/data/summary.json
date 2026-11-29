@@ -1,0 +1,30 @@
+{
+  "indexed": true,
+  "indexedAt": "2026-11-29T13:53:24.772Z",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "network": "devnet",
+  "global": {
+    "totalMarkets": 1816,
+    "liveMarkets": 110,
+    "resolvedMarkets": 1465,
+    "expiredUnresolved": 241
+  },
+  "strike": {
+    "markets": 0,
+    "liveMarkets": 0,
+    "resolvedMarkets": 0,
+    "users": 0,
+    "trades": 0,
+    "volumeMicro": 0,
+    "volumeUsdc": 0,
+    "feesMicro": 0,
+    "feesUsdc": 0,
+    "claims": 0,
+    "claimedUsdc": 0,
+    "liquidityDeposits": 0,
+    "liquidityUsdc": 0
+  },
+  "leaderboard": [],
+  "markets": [],
+  "note": "No STRIKE market exists on-chain yet (keeper has not created one — the pm-AMM faucet is blocked). These numbers fill in once STRIKE markets exist and people trade them."
+}

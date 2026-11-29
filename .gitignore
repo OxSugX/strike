@@ -44,3 +44,8 @@ next-env.d.ts
 # It holds only mock USDC + devnet SOL, but it is still a private key.
 keeper/.devnet-wallet.json
 keeper/*.tmp
+
+# STRIKE indexer runtime data (append-only log + cursors; never commit).
+indexer/data/trades.jsonl
+indexer/data/state.json
+indexer/data/*.tmp
