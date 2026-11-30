@@ -1,5 +1,19 @@
 [
   {
+    "pda": "B3fhm5Bb74SQ475MFWAmdz4XhDLWu5XmQhGvEgoNYN8S",
+    "name": "Will SOL close above $73 by 2026-11-30 13:40 UTC?",
+    "asset": "SOL",
+    "strike": 73,
+    "endTs": 1796046051,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "4ZtdHUmncDcyDC4oEdVpb8aBFzv9DSzP1Xk2CQQEsLjeiTjvHD7FikP24BkcZGGNJrZVwDm4vva5AmRnWbcT11xG",
+    "createdSlot": 527874419
+  },
+  {
     "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
     "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
     "asset": "BTC",
@@ -12,5 +26,19 @@
     "byName": true,
     "createdSignature": "2LhoQxtJLz6fSYi9KPxhGZXawvro89Zg4mJZhyHnqFunBMWqBBA1umHg25QJ8SvRugXDpuDHauvWi2D3zff8cVib",
     "createdSlot": 527616919
+  },
+  {
+    "pda": "DfUEPKdmja6NL7vuK7v2epzbAPQtW2KifVKvJnLQyHvc",
+    "name": "Will BTC close above $60800 by 2026-11-30 13:41 UTC?",
+    "asset": "BTC",
+    "strike": 60800,
+    "endTs": 1796046113,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "5tGXQ9G6upBHVFfcwEEAFG52Eja2bYXnC47HM72eXgw6vxv5zD5D9ffvoHQVfA6HmgSxBybj1dtvtkLMHqUAKx5e",
+    "createdSlot": 527874676
   }
 ]

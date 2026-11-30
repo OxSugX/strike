@@ -1,17 +1,17 @@
 {
   "indexed": true,
-  "indexedAt": "2026-11-30T04:55:51.116Z",
+  "indexedAt": "2026-11-30T08:15:17.458Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "network": "devnet",
   "global": {
-    "totalMarkets": 1869,
-    "liveMarkets": 110,
-    "resolvedMarkets": 1511,
-    "expiredUnresolved": 248
+    "totalMarkets": 1892,
+    "liveMarkets": 117,
+    "resolvedMarkets": 1525,
+    "expiredUnresolved": 250
   },
   "strike": {
-    "markets": 1,
-    "liveMarkets": 0,
+    "markets": 3,
+    "liveMarkets": 2,
     "resolvedMarkets": 1,
     "users": 1,
     "trades": 1,
@@ -21,8 +21,8 @@
     "feesUsdc": 0.1,
     "claims": 2,
     "claimedUsdc": 54.9,
-    "liquidityDeposits": 1,
-    "liquidityUsdc": 50
+    "liquidityDeposits": 3,
+    "liquidityUsdc": 150
   },
   "leaderboard": [
     {
@@ -33,6 +33,19 @@
     }
   ],
   "markets": [
+    {
+      "pda": "B3fhm5Bb74SQ475MFWAmdz4XhDLWu5XmQhGvEgoNYN8S",
+      "name": "Will SOL close above $73 by 2026-11-30 13:40 UTC?",
+      "asset": "SOL",
+      "strike": 73,
+      "endTs": 1796046051,
+      "resolved": false,
+      "winningSide": 0,
+      "trades": 0,
+      "users": 0,
+      "volumeUsdc": 0,
+      "feesUsdc": 0
+    },
     {
       "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
       "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
@@ -45,6 +58,19 @@
       "users": 1,
       "volumeUsdc": 5,
       "feesUsdc": 0.1
+    },
+    {
+      "pda": "DfUEPKdmja6NL7vuK7v2epzbAPQtW2KifVKvJnLQyHvc",
+      "name": "Will BTC close above $60800 by 2026-11-30 13:41 UTC?",
+      "asset": "BTC",
+      "strike": 60800,
+      "endTs": 1796046113,
+      "resolved": false,
+      "winningSide": 0,
+      "trades": 0,
+      "users": 0,
+      "volumeUsdc": 0,
+      "feesUsdc": 0
     }
   ],
   "note": "Counts cover STRIKE markets only (authority = STRIKE builder wallet, or name matches the keeper pattern). The devnet pm-AMM program is shared — other markets are not STRIKE's."

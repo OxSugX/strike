@@ -34,10 +34,23 @@ async function main() {
   const registry = lib.loadRegistry();
   let created = 0;
 
+  const builder = keypair.publicKey.toBase58();
   for (const asset of ["SOL", "BTC"]) {
+    // STRIKE-only filter: the pm-AMM program is shared, so fetchAllMarkets
+    // returns other builders' markets too — including foreign markets that
+    // reuse the "Will X close above $..." name pattern (found 30 Nov: 3
+    // foreign live markets per asset matched the name pattern). Count ONLY
+    // markets whose on-chain authority is the builder wallet AND whose
+    // name matches the keeper pattern. (Name-only filtering over-counts;
+    // the old "SOL >"/"SOL <" prefix filter under-counted STRIKE and
+    // counted foreign "SOL < ..." markets — both wrong.)
     const liveForAsset = live.filter((m) => {
+      const authority =
+        m.account.authority instanceof PublicKey
+          ? m.account.authority.toBase58()
+          : String(m.account.authority);
       const name = Buffer.from(m.account.name).toString("utf8").replace(/\0.*$/, "");
-      return name.startsWith(`${asset} >`) || name.startsWith(`${asset} <`);
+      return authority === builder && name.startsWith(`Will ${asset} close above $`);
     });
     if (liveForAsset.length >= MIN_LIVE_PER_ASSET) {
       console.log(`${asset}: ${liveForAsset.length} live — skipping.`);
