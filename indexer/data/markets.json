@@ -1,5 +1,19 @@
 [
   {
+    "pda": "7cEq1qDq7QgnSD623siWtUjesCT5KnKFQVfoNw4g3yQQ",
+    "name": "Will SOL close above $72 by 2026-12-01 00:44 UTC?",
+    "asset": "SOL",
+    "strike": 72,
+    "endTs": 1796085843,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "32faZKT3bzkwnNrJyY5FTMFTCimte5v9Y9F3BvH5q4VDVbyQSbSMSyJyPdaZeDbA2LTRotNiLRjFJJ8VbQzwB9M9",
+    "createdSlot": 528039805
+  },
+  {
     "pda": "B3fhm5Bb74SQ475MFWAmdz4XhDLWu5XmQhGvEgoNYN8S",
     "name": "Will SOL close above $73 by 2026-11-30 13:40 UTC?",
     "asset": "SOL",
@@ -12,6 +26,34 @@
     "byName": true,
     "createdSignature": "4ZtdHUmncDcyDC4oEdVpb8aBFzv9DSzP1Xk2CQQEsLjeiTjvHD7FikP24BkcZGGNJrZVwDm4vva5AmRnWbcT11xG",
     "createdSlot": 527874419
+  },
+  {
+    "pda": "BRMjy1F6HJZToK5pWDR85S44ZUey58vbYU6A2xRWYoeX",
+    "name": "Will BTC close above $59600 by 2026-12-01 00:45 UTC?",
+    "asset": "BTC",
+    "strike": 59600,
+    "endTs": 1796085942,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "3Ry95vixtezBNsjxMF8juzM7ALGsHp7gZYLWgXSUjBapkGQPwAx1mW1sTXCGNDVadCkHotQ75sJA4DK5oESb3ZKj",
+    "createdSlot": 528040219
+  },
+  {
+    "pda": "BrHozKCdSax3qNupH5fhrV8U2waVC94fRjeNr7xEyWsZ",
+    "name": "Will SOL close above $72 by 2026-12-01 00:43 UTC?",
+    "asset": "SOL",
+    "strike": 72,
+    "endTs": 1796085801,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "2n6UH5zG8UMTavL6PhrPhFozEih3xTap3EYZ1xig5yJnoSXvSWnWzYyzKRqTAqrn3oh4mjJWq3Tk2K2Lz87QdRMQ",
+    "createdSlot": 528039627
   },
   {
     "pda": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
@@ -40,5 +82,19 @@
     "byName": true,
     "createdSignature": "5tGXQ9G6upBHVFfcwEEAFG52Eja2bYXnC47HM72eXgw6vxv5zD5D9ffvoHQVfA6HmgSxBybj1dtvtkLMHqUAKx5e",
     "createdSlot": 527874676
+  },
+  {
+    "pda": "GKjDRkW1cYZoSsodyWYFAiPevCFbsU7iGeb7Es1PwXJd",
+    "name": "Will SOL close above $72 by 2026-12-01 00:45 UTC?",
+    "asset": "SOL",
+    "strike": 72,
+    "endTs": 1796085903,
+    "resolved": false,
+    "winningSide": 0,
+    "authority": "6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua",
+    "byAuthority": true,
+    "byName": true,
+    "createdSignature": "3Jfen6nP6mejVC4yKEvt6T6Z3DbRoKSTZtTUGhMLrGn92Wo25KVAtzAHdGvkzUzuAtKs1mmrb8UoB4eM4SE4qnU9",
+    "createdSlot": 528040058
   }
 ]
