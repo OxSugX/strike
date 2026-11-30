@@ -1,0 +1,22 @@
+{
+  "step": "resolve",
+  "market": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
+  "marketId": "278182470511502",
+  "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
+  "side": "no",
+  "winningSideStoredU8": 2,
+  "winningSide": "NO",
+  "signature": "32r1wuwsTxjaKGQrSMkVYeUJkCTZ8nDDxQtDmp4RQdhae6Pr2qAi33KgTuvSnEBGBST5obuXZGFxBm9NjeSHtkrA",
+  "explorer": "https://solscan.io/tx/32r1wuwsTxjaKGQrSMkVYeUJkCTZ8nDDxQtDmp4RQdhae6Pr2qAi33KgTuvSnEBGBST5obuXZGFxBm9NjeSHtkrA?cluster=devnet",
+  "slot": 527830047,
+  "feeLamports": 5000,
+  "blockTimeUTC": "2026-11-30T04:42:52Z",
+  "programLog": "Market 278182470511502 resolved: winning_side=No",
+  "resolved": true,
+  "verifiedBy": [
+    "getTransaction err=null + program log",
+    "fetchAllMarkets resolved=true winningSide=2 (NO)",
+    "Solscan devnet tx page resolves"
+  ],
+  "at": "2026-11-30T04:44:42.098Z"
+}

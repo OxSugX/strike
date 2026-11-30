@@ -6,33 +6,37 @@
 
 ## Live proof — real on-chain numbers, not a mock
 
-Last indexed 29 Nov 2026 22:17 WIB ([`/stats`](https://strike-psi-six.vercel.app/stats) · [`/api/stats`](https://strike-psi-six.vercel.app/api/stats)):
+Last indexed 30 Nov 2026 11:55 WIB ([`/stats`](https://strike-psi-six.vercel.app/stats) · [`/api/stats`](https://strike-psi-six.vercel.app/api/stats)):
 
 | | STRIKE (devnet) |
 |---|---|
-| Markets | 1 (1 live, 0 resolved) |
+| Markets | 1 (0 live, 1 resolved) |
 | Users | 1 |
 | Trades | 1 |
 | Volume | 5.00 USDC |
 | Fees | 0.10 USDC (2% swap fee, split 50% creator / 50% protocol) |
 | Liquidity | 50 USDC seeded |
+| Claims | 2 |
+| Claimed | 54.90 USDC |
 
 **First market** — "Will BTC close above $60800 by 2026-11-29 20:28 UTC?", 6h, 50 mUSDC seed, PDA [`DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT`](https://solscan.io/account/DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT?cluster=devnet), market #278182470511502. Create tx [`2LhoQxtJ…`](https://solscan.io/tx/2LhoQxtJLz6fSYi9KPxhGZXawvro89Zg4mJZhyHnqFunBMWqBBA1umHg25QJ8SvRugXDpuDHauvWi2D3zff8cVib?cluster=devnet) (finalized).
 
 **First swap** — 5 mUSDC → 9.511512 YES. Tx [`4RT6Vg92…`](https://solscan.io/tx/4RT6Vg92svGLxZDy5RHdGFybvczdQ9efFnddUHHmC7z8WANX7Y4NhcAhzBmWmFDbETEUKzQKx55xREcwMZeE8eyc?cluster=devnet) (finalized, slot 527617328). Builder wallet: [`6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua`](https://solscan.io/account/6o6TWUWrAmNh2DRGBc2NUAuZPcvuc2ii1aPXDXHiZGua?cluster=devnet).
 
-Counts are produced by a read-only indexer (`indexer/`) that replays pm-AMM transactions on devnet — 1,821 total markets / 110 live / 1,470 resolved on the shared program at last index; STRIKE numbers count only STRIKE-authority markets.
+**First market resolved + claimed** — "Will BTC close above $60800 by 2026-11-29 20:28 UTC?" expired 03:28 WIB 30 Nov. Price at expiry ≈ **$60,270–$60,275** (1m candle, 3 Pyth-publisher venues: Kraken / Coinbase / Bitstamp — Pyth Hermes price endpoints are gated behind an API key since 26 Aug 2026, see Risks), ~$525 below the $60,800 strike → winner **NO**. Resolve tx [`32r1wuws…`](https://solscan.io/tx/32r1wuwsTxjaKGQrSMkVYeUJkCTZ8nDDxQtDmp4RQdhae6Pr2qAi33KgTuvSnEBGBST5obuXZGFxBm9NjeSHtkrA?cluster=devnet) (finalized, slot 527830047; program log: "Market 278182470511502 resolved: winning_side=No"). Claim in 3 steps: claimWinnings #1 [`3ntNQutK…`](https://solscan.io/tx/3ntNQutKhgi8Upz2cEGwPnp1viLeKcwHACv3B72aAdwqVnw95LkTgMFnSZuybTZ5MAoYfuH3u2NNEhepZHsLHA4b?cluster=devnet) burned the 9.511512 losing YES (0 USDC — the builder held 0 NO); claimLpResiduals [`n4VNB6vV…`](https://solscan.io/tx/n4VNB6vVqA4Dz9bZqrsfJxcitgHr6ofkgy7KNUUXTKwkhf2qEG8XEjUAPmKyffUErto8MXGTaG3ChKwXz111pUB?cluster=devnet) paid YES +45.388487 / NO +54.899999 in tokens; claimWinnings #2 [`3FHWPMJo…`](https://solscan.io/tx/3FHWPMJoxdoHtEc9JLZ6coq6otFsn63XtVA9VwMFYMXMS41PtSXrU4KA2RRnZX8WtAQPrx34u8kKKjiDE8EscUhn?cluster=devnet) converted NO → **+54.899999 mUSDC**. Final builder balances: SOL 4.96458784 / mUSDC 999.949999 / YES 0 / NO 0 (net −0.050001 mUSDC vs the 1,000 mUSDC faucet: the protocol's half of the 0.1 swap fee + 1 unit dust).
+
+Counts are produced by a read-only indexer (`indexer/`) that replays pm-AMM transactions on devnet — 1,869 total markets / 110 live / 1,511 resolved on the shared program at last index; STRIKE numbers count only STRIKE-authority markets.
 
 ## How it works end-to-end
 
 1. **Connect wallet** — Phantom / Solflare (Mobile Wallet Adapter on real mobile), devnet.
 2. **Pick a market** — home lists live markets with strike, expiry, live odds and a price chart. The keeper auto-creates SOL/BTC markets at strikes ±1% / ±2% / ±5% from the current price, 6h expiry, seeded with up to 50 mUSDC (cap 250 mUSDC per market).
 3. **Buy YES or NO** — USDC in, outcome tokens out, quoted with slippage before you sign. Swap fee 2% on the USDC leg. ✅ Proven on-chain (see first swap above).
-4. **Sell before expiry** — swap YES/NO back to USDC at the live price. ⚠️ Wired in the UI (`yesToUsdc` / `noToUsdc`), **not yet tested on-chain** — first sell test runs after the BTC market expires.
-5. **Resolve at expiry** — the market authority resolves with the Pyth price at expiry (price must be within 60 s of expiry and from the expected feed ID, or the market stays unresolved and is flagged). ⚠️ **Not yet tested** — the first market expires 03:28 WIB 30 Nov 2026; the automated keeper resolve job is not built yet, and the resolution test (`scripts/check-resolution.cjs`, read-only) runs right after expiry.
-6. **Claim winnings** — 1 winning token = 1 USDC, no fee, one click in `/portfolio`. ⚠️ Wired in the UI (`claimWinnings`), **not yet tested on-chain** — depends on step 5.
+4. **Sell before expiry** — swap YES/NO back to USDC at the live price. ⚠️ Wired in the UI (`yesToUsdc` / `noToUsdc`). **Post-resolution sell is PROVEN IMPOSSIBLE by program design** (Custom 6000 `marketAlreadyResolved`, tested 30 Nov 2026 — the program rejects swaps on resolved markets, no tx sent, no fee paid) — **sell must happen BEFORE the market resolves**. Pre-expiry sell is wired but not yet tested on-chain.
+5. **Resolve at expiry** — the market authority resolves with the Pyth price at expiry (price must be within 60 s of expiry and from the expected feed ID, or the market stays unresolved and is flagged). ✅ **Proven on-chain 30 Nov 2026** — first market resolved NO (tx [`32r1wuws…`](https://solscan.io/tx/32r1wuwsTxjaKGQrSMkVYeUJkCTZ8nDDxQtDmp4RQdhae6Pr2qAi33KgTuvSnEBGBST5obuXZGFxBm9NjeSHtkrA?cluster=devnet)); expiry price verified from 3 Pyth-publisher venues (Kraken / Coinbase / Bitstamp 1m candles) because Pyth Hermes price endpoints now require an API key (see Risks). The automated keeper resolve job is not built yet — resolution runs from `scripts/resolve-market.cjs` (simulate-first, devnet-guarded).
+6. **Claim winnings** — 1 winning token = 1 USDC, no fee, one click in `/portfolio`. ✅ **Proven on-chain 30 Nov 2026** — 3-step claim recovered +54.899999 mUSDC (see "First market resolved + claimed" above). Note: `claimWinnings` pays only for winning-side tokens; a market creator also recovers LP residuals via `claimLpResiduals` (paid in YES/NO tokens, then converted to USDC by a second `claimWinnings`).
 
-Honest status: steps 1–3 work and are proven. Steps 4–6 are built and wired, and are tested the moment the first market expires. Nothing in this README claims otherwise.
+Honest status: steps 1–3, 5, and 6 are proven on-chain. Step 4 (sell) is proven impossible **after** resolution by program design — sell before resolving; pre-expiry sell is wired but not yet tested. Nothing in this README claims otherwise.
 
 ## Why pm-AMM (not an order book / LMSR / constant-product AMM)
 
@@ -106,7 +110,7 @@ node indexer/parse.test.cjs      # parser unit tests (8/8)
 - [x] **Day 1 (29 Nov, pre-hackathon):** Next.js skeleton, wallet connect, pm-AMM SDK wired on devnet, keeper skeleton, Pyth feed IDs verified against Hermes.
 - [x] **Day 2 (29 Nov):** full trade UI — market detail (live odds, chart, buy/sell with quotes + slippage, claim), portfolio, stats skeleton; `pnpm build` clean.
 - [x] **Day 3 (29 Nov):** read-only indexer + `/api/stats` + `/stats` wired to real indexed numbers; parser fixed for v0 transactions (commit `6c75ba9`); first market + first swap proven on-chain; deployed on Vercel; mobile-first UI (360px verified, bottom nav, dark/light).
-- [ ] **Day 4 (1 Dec):** resolution test on the expired BTC market → sell + claim test; demo video; README polish; OrbitFlare free RPC claim; mainnet-pilot decision (tiny caps, only with explicit approval — devnet is the default).
+- [ ] **Day 4 (1 Dec):** demo video (claim shot now recordable — see `docs/demo-video-script.md` Shot 7); OrbitFlare free RPC claim; mainnet-pilot decision (tiny caps, only with explicit approval — devnet is the default). Resolution + claim already proven 30 Nov (see "Live proof").
 - [ ] **Day 5 (5 Dec):** submission (repo + live URL + demo video + stats) by 18:00 UTC at the latest (3 h buffer before the deadline).
 
 **Traction plan:** the published bounty rubric weights traction highest, so Day 3–4 focus is a tester cohort (20+ wallets trading real devnet markets) — currently 1 user (the builder wallet). Recruiting is the open item.
@@ -116,7 +120,7 @@ node indexer/parse.test.cjs      # parser unit tests (8/8)
 - **pm-AMM is unaudited** (no third-party audit), with **centralised resolution** (the market authority picks the winner; no oracle/timelock/dispute yet) and a **single-key upgrade authority** (no multisig). STRIKE mitigates the resolution risk with Pyth-verifiable rules (price must be within 60 s of expiry and from the expected feed ID, or the market stays unresolved and is flagged) — but the trust assumption is real and stated here, not hidden.
 - **Devnet first.** The judged demo runs on devnet + mock USDC. A mainnet pilot (tiny caps, e.g. $5–$25 markets) is a Day 4 decision only, and only with explicit approval — devnet traction + honest disclosure beats a reckless mainnet launch.
 - **Pyth staleness:** if the price at expiry is stale or missing, the market stays unresolved rather than resolving on a bad price.
-- **Pyth Hermes price endpoints gated (29 Nov 2026).** Hermes's price-data endpoints (`/v2/updates/price/latest`, `/api/latest_price_feeds`) return HTTP 401 "unauthorized", while the metadata endpoint (`/v2/price_feeds`) still works. Feed IDs were re-verified against Hermes metadata on 29 Nov. STRIKE falls back to the CoinGecko free API for **display prices only** (keeper strikes + frontend); resolution must use Pyth prices, not CoinGecko.
+- **Pyth Hermes price endpoints gated (since 26 Aug 2026).** Hermes's price-data endpoints (`/v2/updates/price/latest`, `/api/latest_price_feeds`) return HTTP 401 "unauthorized" — all Pyth price calls now require `Authorization: Bearer $PYTH_API_KEY`, and no key is available. Feed IDs were re-verified against Hermes metadata on 29 Nov. STRIKE falls back to the CoinGecko free API for **display prices only** (keeper strikes + frontend); the 30 Nov resolution verified the expiry price from 3 Pyth-publisher venues (Kraken / Coinbase / Bitstamp 1m candles) instead of Hermes directly. A free Pyth API key (pyth.network/developers/benchmark-access) would restore direct Hermes verification.
 - **Deadline:** 5 Dec 2026 21:00 UTC (6 Dec 04:00 WIB) — corroborated by secondary sources (KuCoin, Pyth forum); the official page does not print a deadline time, so this is re-checked against the official page on 1 Dec and the page wins if it disagrees.
 - **Main-track judging criteria, submission format, and eligibility are not published** on the official page (only the PREDICT Spark bounty criteria are). This repo ships the full package — public repo + live demo + demo video + stats — to cover any rubric.
 

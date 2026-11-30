@@ -1,0 +1,79 @@
+{
+  "step": "claim",
+  "market": "DY4F9FybPf6UMeQVAeXFu8Co1TM3vzQViVJGGYdy6SuT",
+  "marketId": "278182470511502",
+  "name": "Will BTC close above $60800 by 2026-11-29 20:28 UTC?",
+  "before": {
+    "sol": 4.96163096,
+    "musdc": 945.05,
+    "yes": 9.511512,
+    "no": 0
+  },
+  "claimWinnings": {
+    "outcome": "SENT_FINALIZED",
+    "signature": "3ntNQutKhgi8Upz2cEGwPnp1viLeKcwHACv3B72aAdwqVnw95LkTgMFnSZuybTZ5MAoYfuH3u2NNEhepZHsLHA4b",
+    "explorer": "https://solscan.io/tx/3ntNQutKhgi8Upz2cEGwPnp1viLeKcwHACv3B72aAdwqVnw95LkTgMFnSZuybTZ5MAoYfuH3u2NNEhepZHsLHA4b?cluster=devnet",
+    "slot": 527830720,
+    "feeLamports": 5000,
+    "musdcReceived": 0,
+    "programLog": "Settled: 0 USDC paid, 9511512 losing burned, accounts closed",
+    "note": "Builder held 0 NO (winner), so payout 0. YES 9.511512 burned; YES+NO ATAs closed by the program (rent refunded: 2x1,488,440 lamports; SOL +0.00297188 net)."
+  },
+  "claimLpResiduals": {
+    "outcome": "SENT_FINALIZED",
+    "ataRecreatedTx": {
+      "signature": "4jsjxNeQ34oEG5uTK8yzUYKv7EtrCTQRtzriTe3imD6Y89Eh596s1bgcpYapzur6quk1uLUU4K2NMq9sbgifEfT2",
+      "slot": 527831399,
+      "fee": 5000,
+      "rentLockedSol": 0.00298188
+    },
+    "signature": "n4VNB6vVqA4Dz9bZqrsfJxcitgHr6ofkgy7KNUUXTKwkhf2qEG8XEjUAPmKyffUErto8MXGTaG3ChKwXz111pUB",
+    "explorer": "https://solscan.io/tx/n4VNB6vVqA4Dz9bZqrsfJxcitgHr6ofkgy7KNUUXTKwkhf2qEG8XEjUAPmKyffUErto8MXGTaG3ChKwXz111pUB?cluster=devnet",
+    "slot": 527831426,
+    "feeLamports": 5000,
+    "musdcReceived": 0,
+    "yesReceived": 45.388487,
+    "noReceived": 54.899999,
+    "balancesBefore": {
+      "sol": 4.96460284,
+      "musdc": 945.05,
+      "yes": 0,
+      "no": 0
+    },
+    "balancesAfter": {
+      "sol": 4.96161596,
+      "musdc": 945.05,
+      "yes": 45.388487,
+      "no": 54.899999
+    }
+  },
+  "after": {
+    "sol": 4.96458784,
+    "musdc": 999.949999,
+    "yes": 0,
+    "no": 0
+  },
+  "at": "2026-11-30T04:55:14.259Z",
+  "claimWinnings2": {
+    "outcome": "SENT_FINALIZED",
+    "purpose": "convert LP-claimed NO (54.899999) to mUSDC; burn residual YES",
+    "signature": "3FHWPMJoxdoHtEc9JLZ6coq6otFsn63XtVA9VwMFYMXMS41PtSXrU4KA2RRnZX8WtAQPrx34u8kKKjiDE8EscUhn",
+    "explorer": "https://solscan.io/tx/3FHWPMJoxdoHtEc9JLZ6coq6otFsn63XtVA9VwMFYMXMS41PtSXrU4KA2RRnZX8WtAQPrx34u8kKKjiDE8EscUhn?cluster=devnet",
+    "slot": 527833009,
+    "feeLamports": 5000,
+    "musdcReceived": 54.89999900000009,
+    "programLog": "Program log: Settled: 54899999 USDC paid, 45388487 losing burned, accounts closed",
+    "balancesBefore": {
+      "sol": 4.96161596,
+      "musdc": 945.05,
+      "yes": 45.388487,
+      "no": 54.899999
+    },
+    "balancesAfter": {
+      "sol": 4.96458784,
+      "musdc": 999.949999,
+      "yes": 0,
+      "no": 0
+    }
+  }
+}

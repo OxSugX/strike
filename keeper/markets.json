@@ -8,10 +8,18 @@
       "strike": 60800,
       "expiryTs": 1795984085,
       "pythFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7a66b72dc658afedf0f4a415b43",
-      "status": "open",
+      "status": "claimed",
       "createdAt": "2026-11-29T14:30:31.599Z",
       "createTx": "2LhoQxtJLz6fSYi9KPxhGZXawvro89Zg4mJZhyHnqFunBMWqBBA1umHg25QJ8SvRugXDpuDHauvWi2D3zff8cVib",
-      "firstSwapTx": "4RT6Vg92svGLxZDy5RHdGFybvczdQ9efFnddUHHmC7z8WANX7Y4NhcAhzBmWmFDbETEUKzQKx55xREcwMZeE8eyc"
+      "firstSwapTx": "4RT6Vg92svGLxZDy5RHdGFybvczdQ9efFnddUHHmC7z8WANX7Y4NhcAhzBmWmFDbETEUKzQKx55xREcwMZeE8eyc",
+      "winningSide": "no",
+      "resolveTx": "32r1wuwsTxjaKGQrSMkVYeUJkCTZ8nDDxQtDmp4RQdhae6Pr2qAi33KgTuvSnEBGBST5obuXZGFxBm9NjeSHtkrA",
+      "sellAttempt": "blocked: marketAlreadyResolved (6000)",
+      "yesStranded": 9.511512,
+      "claimWinningsTx": "3ntNQutKhgi8Upz2cEGwPnp1viLeKcwHACv3B72aAdwqVnw95LkTgMFnSZuybTZ5MAoYfuH3u2NNEhepZHsLHA4b",
+      "claimLpTx": "n4VNB6vVqA4Dz9bZqrsfJxcitgHr6ofkgy7KNUUXTKwkhf2qEG8XEjUAPmKyffUErto8MXGTaG3ChKwXz111pUB",
+      "musdcRecovered": 999.949999,
+      "claimWinnings2Tx": "3FHWPMJoxdoHtEc9JLZ6coq6otFsn63XtVA9VwMFYMXMS41PtSXrU4KA2RRnZX8WtAQPrx34u8kKKjiDE8EscUhn"
     }
   ]
 }

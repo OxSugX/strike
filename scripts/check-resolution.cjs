@@ -51,7 +51,7 @@ const PYTH_FEEDS = {
 const HERMES_URL = "https://hermes.pyth.network";
 const COINGECKO_URL = "https://api.coingecko.com/api/v3/simple/price";
 
-const SIDE_NAMES = ["YES", "NO"];
+const SIDE_NAMES = ["UNSET", "YES", "NO"]; // stored u8 convention (IDL): 0 = unset, 1 = YES, 2 = NO
 
 function wib(utcSeconds) {
   return new Date(utcSeconds * 1000).toLocaleString("en-GB", {
@@ -203,20 +203,24 @@ async function main() {
   }
 
   // Builder outcome-token balances (read-only): what could be claimed.
+  // NOTE (fixed 30 Nov 2026): getTokenAccountsByOwner with jsonParsed
+  // throws in this web3.js version ("Expected a Buffer instance, but
+  // received: [object Object]" at account.data). Read via
+  // getTokenAccountBalance on the derived ATA instead — no account.data
+  // parsing involved. A missing ATA means 0 balance.
+  const { getAssociatedTokenAddress } = require("@solana/spl-token");
   const builder = new PublicKey(BUILDER_WALLET);
   for (const [mint, key] of [[a.yesMint, "builderYes"], [a.noMint, "builderNo"]]) {
     try {
-      const accs = await withBackoff(
-        () => conn.getTokenAccountsByOwner(builder, { mint }, { encoding: "jsonParsed" }),
-        `getTokenAccountsByOwner ${key}`,
-      );
-      let total = 0;
-      for (const acc of accs.value) {
-        total += Number(acc.account.data.parsed.info.tokenAmount.uiAmount || 0);
-      }
-      result[key] = total;
+      const ata = await getAssociatedTokenAddress(mint, builder);
+      const bal = await withBackoff(() => conn.getTokenAccountBalance(ata), `getTokenAccountBalance ${key}`);
+      result[key] = bal.value.uiAmount;
     } catch (e) {
-      console.warn(`[check] could not read ${key} balance (${e.message})`);
+      if (/could not find account/i.test(e.message || "")) {
+        result[key] = 0;
+      } else {
+        console.warn(`[check] could not read ${key} balance (${e.message})`);
+      }
     }
   }
 

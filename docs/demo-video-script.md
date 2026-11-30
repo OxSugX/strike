@@ -3,8 +3,9 @@
 **Purpose:** hackathon submission demo (PREDICT Spark pm-AMM bounty + main track).
 **Format:** screen recording, mobile portrait (360×800), English narration + on-screen captions.
 **Target length:** 75–90 seconds. No music bed required; keep narration only.
-**Status: SCRIPT ONLY — not recorded yet.** Record on Day 4 (1 Dec), after the
-resolution test if the claim shot is to be included (see Shot 6).
+**Status: SCRIPT ONLY — not recorded yet.** Record on Day 4 (1 Dec). The
+resolution test **SUCCEEDED 30 Nov** (first market resolved NO, claim paid
++54.899999 mUSDC) — the claim shot (Shot 7) can now be recorded for real.
 
 ## Recording setup (read before recording)
 
@@ -61,7 +62,8 @@ resolution test if the claim shot is to be included (see Shot 6).
 
 ### Shot 5 — Proof: the stats page (0:55–1:12, 17s)
 - **Visual:** Open `/stats`. Show the cards: 1 trade, 5.00 volume,
-  0.10 fees, 1 user — then the market row and the leaderboard.
+  0.10 fees, 1 user, 1 resolved market, 2 claims, 54.90 claimed — then the
+  market row and the leaderboard.
 - **Narration:** "And here is the proof. Every trade, every fee, counted by a
   read-only indexer from on-chain signatures. Traction you can verify — that
   is what the bounty asks for."
@@ -72,24 +74,30 @@ resolution test if the claim shot is to be included (see Shot 6).
 - **Narration:** "Markets resolve from Pyth at expiry, winnings claim one-to-one
   in USDC. STRIKE — capped-loss price bets on Solana. Live now on devnet."
 
-## Shot 7 — Claim (PENDING — do NOT record yet)
+## Shot 7 — Claim (READY — record now)
 
 - **What:** after a market resolves, open `/portfolio`, show the claimable
   amount, tap Claim, confirm, show the 1:1 USDC payout.
-- **Why pending:** resolution, sell, and claim are wired in the UI but NOT yet
-  tested on-chain. The first market expires 03:28 WIB 30 Nov 2026; the
-  resolution test runs right after. **Record this shot only after the
-  resolution test succeeds** — either as a 10-second add-on clip spliced
-  before Shot 6, or as a second version of the video.
+- **Proven 30 Nov:** the first BTC market expired 03:28 WIB, resolved NO
+  (expiry price ~$60,270 vs $60,800 strike; resolve tx `32r1wuws…`), and the
+  3-step claim paid **+54.899999 mUSDC** (claim txs `3ntNQutK…` /
+  `n4VNB6vV…` / `3FHWPMJo…`, all on devnet Solscan). Record the real claim
+  flow on `/portfolio` — either as a 10-second add-on clip spliced before
+  Shot 6, or as a second version of the video.
+- **Sell rule for the video:** a sell shot is only honest on a LIVE
+  (unresolved) market. Selling **after** resolution is impossible by program
+  design (Custom 6000 `marketAlreadyResolved`, proven 30 Nov) — so the sell
+  step, if shown, must come BEFORE the resolve step in the video's flow.
 - **Do NOT fake it:** do not record the claim button on an unresolved market
-  and narrate it as a completed claim. If the resolution test has not run by
-  recording time, ship the 6-shot version and add Shot 7 later.
+  and narrate it as a completed claim. The claim above is real; show its
+  actual numbers.
 
 ## Honesty checklist (before submitting the video)
 
 - [ ] Every number on screen matches `/api/stats` at recording time.
-- [ ] No shot claims resolution, sell, or claim as tested unless Shot 7 was
-      recorded after a successful on-chain resolution.
+- [ ] No shot claims resolution, sell, or claim as tested unless it shows the
+      real on-chain result (resolution + claim proven 30 Nov; a sell shot is
+      only honest on a live, unresolved market — never after resolution).
 - [ ] No mainnet wallet, seed phrase, or private key appears on screen.
 - [ ] The video shows the live Vercel URL, not a localhost address
       (except the VM-fallback `/stats` shots, if used — label them as such
