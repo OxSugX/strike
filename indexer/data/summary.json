@@ -1,13 +1,13 @@
 {
   "indexed": true,
-  "indexedAt": "2026-11-30T18:46:23.953Z",
+  "indexedAt": "2026-11-30T19:14:06.333Z",
   "rpcUrl": "https://api.devnet.solana.com",
   "network": "devnet",
   "global": {
-    "totalMarkets": 1945,
-    "liveMarkets": 116,
+    "totalMarkets": 1946,
+    "liveMarkets": 114,
     "resolvedMarkets": 1566,
-    "expiredUnresolved": 263
+    "expiredUnresolved": 266
   },
   "strike": {
     "markets": 7,
